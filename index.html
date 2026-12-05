@@ -118,12 +118,12 @@
                 </div>
             </section>
 
-            <!-- 3. SECTION STUDENTS -->
+            <!-- 3. SECTION ALumni -->
             <section id="students" class="content-section hidden">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
                     <div>
-                        <h2 class="text-2xl font-bold text-gray-800">TCI Students</h2>
-                        <p class="text-sm text-gray-500">Active Students in TCI Department</p>
+                        <h2 class="text-2xl font-bold text-gray-800">Alumni Technical Computer and Informatics</h2>
+                        <p class="text-sm text-gray-500">Alumni TCI Department</p>
                     </div>
                     <input type="text" id="search-students" onkeyup="filterTable('table-students', this.value)" placeholder="Search by name or id..." class="px-4 py-2 border rounded-lg text-sm w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
@@ -139,21 +139,21 @@
                 </div>
             </section>
 
-            <!-- 4. SECTION ALUMNI -->
-            <section id="alumni" class="content-section hidden">
+            <!-- 4. SECTION Students -->
+            <section id="students" class="content-section hidden">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
                     <div>
-                        <h2 class="text-2xl font-bold text-gray-800">Alumni TCI</h2>
-                        <p class="text-sm text-gray-500">Alumni Technical Computer and Informatics IPDC</p>
+                        <h2 class="text-2xl font-bold text-gray-800"></h2>
+                        <p class="text-sm text-gray-500">Student Technical Computer and Informatics IPDC</p>
                     </div>
-                    <input type="text" id="search-alumni" onkeyup="filterTable('table-alumni', this.value)" placeholder="Search name or year of enrollment..." class="px-4 py-2 border rounded-lg text-sm w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="text" id="search-students" onkeyup="filterTable('table-students', this.value)" placeholder="Search name or year of enrollment..." class="px-4 py-2 border rounded-lg text-sm w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div class="bg-white rounded-xl shadow-sm overflow-x-auto border border-gray-200">
-                    <table id="table-alumni" class="w-full text-left border-collapse">
+                    <table id="table-students" class="w-full text-left border-collapse">
                         <thead class="bg-gray-50 border-b border-gray-200 text-gray-600 text-xs uppercase">
-                            <tr id="thead-alumni"></tr>
+                            <tr id="thead-students"></tr>
                         </thead>
-                        <tbody id="tbody-alumni" class="divide-y divide-gray-200 text-sm text-gray-700">
+                        <tbody id="tbody-students" class="divide-y divide-gray-200 text-sm text-gray-700">
                             <tr><td class="p-6 text-center text-gray-400">Loading from Google Sheets...</td></tr>
                         </tbody>
                     </table>
