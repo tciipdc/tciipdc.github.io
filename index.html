@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TCI-IPDC</title>
-    <!-- Tailwind CSS untuk styling modern & responsif -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- PapaParse untuk membaca file CSV dari Google Sheets dengan akurat -->
+    <!-- PapaParse untuk membaca file CSV dari Google Sheets -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <!-- Font Awesome untuk Ikon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .active-nav {
-            background-color: #1e40af; /* Biru gelap */
+            background-color: #1e40af;
             color: white;
             border-left: 4px solid #60a5fa;
         }
@@ -40,13 +40,13 @@
 
                 <!-- Menu Navigasi -->
                 <nav class="mt-4 space-y-1">
-                    <button onclick="showSection('beranda', this)" class="nav-btn active-nav w-full flex items-center px-6 py-3 text-left text-sm font-medium hover:bg-blue-800 transition">
+                    <button onclick="showSection('home', this)" class="nav-btn active-nav w-full flex items-center px-6 py-3 text-left text-sm font-medium hover:bg-blue-800 transition">
                         <i class="fas fa-home w-6"></i> Home
                     </button>
-                    <button onclick="showSection('dosen', this)" class="nav-btn w-full flex items-center px-6 py-3 text-left text-sm font-medium text-blue-200 hover:bg-blue-800 hover:text-white transition">
+                    <button onclick="showSection('lecturers', this)" class="nav-btn w-full flex items-center px-6 py-3 text-left text-sm font-medium text-blue-200 hover:bg-blue-800 hover:text-white transition">
                         <i class="fas fa-chalkboard-teacher w-6"></i> Lecturers
                     </button>
-                    <button onclick="showSection('mahasiswa', this)" class="nav-btn w-full flex items-center px-6 py-3 text-left text-sm font-medium text-blue-200 hover:bg-blue-800 hover:text-white transition">
+                    <button onclick="showSection('students', this)" class="nav-btn w-full flex items-center px-6 py-3 text-left text-sm font-medium text-blue-200 hover:bg-blue-800 hover:text-white transition">
                         <i class="fas fa-user-graduate w-6"></i> Students
                     </button>
                     <button onclick="showSection('alumni', this)" class="nav-btn w-full flex items-center px-6 py-3 text-left text-sm font-medium text-blue-200 hover:bg-blue-800 hover:text-white transition">
@@ -64,14 +64,14 @@
         <!-- AREA KONTEN SEBELAH KANAN -->
         <main class="flex-1 p-6 md:p-10 overflow-y-auto">
             
-            <!-- 1. SECTION BERANDA -->
-            <section id="beranda" class="content-section">
+            <!-- 1. SECTION HOME -->
+            <section id="home" class="content-section">
                 <div class="bg-white rounded-xl shadow-sm p-8 border border-gray-200">
                     <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full">Welcome</span>
                     <h2 class="text-3xl font-bold text-gray-800 mt-3">Technical Computer and Informatics (TCI)</h2>
                     <h3 class="text-lg text-blue-700 font-medium mb-4">Instituto Profissional de Canossa (IPDC)</h3>
                     <p class="text-gray-600 leading-relaxed mb-6">
-                      The official web page Technical Computer and Informatics (TCI) Department, Instituto Profissioal de Canossa.
+                      The official web page of Technical Computer and Informatics (TCI) Department, Instituto Profissional de Canossa.
                       Designed to provide comprehensive and up-to-date information about the department, 
                       including its academic programs, lecturers, active students, alumni, academic activities, and achievements. 
                     </p>
@@ -80,66 +80,66 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
                         <div class="bg-blue-50 p-5 rounded-lg border border-blue-100">
                             <div class="text-blue-600 text-2xl mb-2"><i class="fas fa-chalkboard-teacher"></i></div>
-                            <div class="text-2xl font-bold text-gray-800" id="stat-dosen">-</div>
+                            <div class="text-2xl font-bold text-gray-800" id="stat-lecturers">-</div>
                             <div class="text-sm text-gray-600">Lecturers</div>
                         </div>
                         <div class="bg-emerald-50 p-5 rounded-lg border border-emerald-100">
                             <div class="text-emerald-600 text-2xl mb-2"><i class="fas fa-user-graduate"></i></div>
-                            <div class="text-2xl font-bold text-gray-800" id="stat-mahasiswa">-</div>
-                            <div class="text-sm text-gray-600">Alumni</div>
+                            <div class="text-2xl font-bold text-gray-800" id="stat-students">-</div>
+                            <div class="text-sm text-gray-600">Students</div>
                         </div>
                         <div class="bg-purple-50 p-5 rounded-lg border border-purple-100">
                             <div class="text-purple-600 text-2xl mb-2"><i class="fas fa-users"></i></div>
                             <div class="text-2xl font-bold text-gray-800" id="stat-alumni">-</div>
-                            <div class="text-sm text-gray-600">Students</div>
+                            <div class="text-sm text-gray-600">Alumni</div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- 2. SECTION DATA DOSEN -->
-            <section id="dosen" class="content-section hidden">
+            <!-- 2. SECTION LECTURERS -->
+            <section id="lecturers" class="content-section hidden">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
                     <div>
-                        <h2 class="text-2xl font-bold text-gray-800">Department Lecturers/h2>
+                        <h2 class="text-2xl font-bold text-gray-800">Department Lecturers</h2>
                         <p class="text-sm text-gray-500">List of Lecturers in Technical Computer and Informatics Department</p>
                     </div>
-                    <input type="text" id="search-dosen" onkeyup="filterTable('table-dosen', this.value)" placeholder="Search name of lecturer..." class="px-4 py-2 border rounded-lg text-sm w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="text" id="search-lecturers" onkeyup="filterTable('table-lecturers', this.value)" placeholder="Search name of lecturer..." class="px-4 py-2 border rounded-lg text-sm w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div class="bg-white rounded-xl shadow-sm overflow-x-auto border border-gray-200">
-                    <table id="table-dosen" class="w-full text-left border-collapse">
+                    <table id="table-lecturers" class="w-full text-left border-collapse">
                         <thead class="bg-gray-50 border-b border-gray-200 text-gray-600 text-xs uppercase">
-                            <tr id="thead-dosen"></tr>
+                            <tr id="thead-lecturers"></tr>
                         </thead>
-                        <tbody id="tbody-dosen" class="divide-y divide-gray-200 text-sm text-gray-700">
+                        <tbody id="tbody-lecturers" class="divide-y divide-gray-200 text-sm text-gray-700">
                             <tr><td class="p-6 text-center text-gray-400">Loading from Google Sheets...</td></tr>
                         </tbody>
                     </table>
                 </div>
             </section>
 
-            <!-- 3. SECTION DATA MAHASISWA -->
-            <section id="mahasiswa" class="content-section hidden">
+            <!-- 3. SECTION STUDENTS -->
+            <section id="students" class="content-section hidden">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
                     <div>
                         <h2 class="text-2xl font-bold text-gray-800">TCI Students</h2>
                         <p class="text-sm text-gray-500">Active Students in TCI Department</p>
                     </div>
-                    <input type="text" id="search-mahasiswa" onkeyup="filterTable('table-mahasiswa', this.value)" placeholder="Search by name or id..." class="px-4 py-2 border rounded-lg text-sm w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="text" id="search-students" onkeyup="filterTable('table-students', this.value)" placeholder="Search by name or id..." class="px-4 py-2 border rounded-lg text-sm w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div class="bg-white rounded-xl shadow-sm overflow-x-auto border border-gray-200">
-                    <table id="table-mahasiswa" class="w-full text-left border-collapse">
+                    <table id="table-students" class="w-full text-left border-collapse">
                         <thead class="bg-gray-50 border-b border-gray-200 text-gray-600 text-xs uppercase">
-                            <tr id="thead-mahasiswa"></tr>
+                            <tr id="thead-students"></tr>
                         </thead>
-                        <tbody id="tbody-mahasiswa" class="divide-y divide-gray-200 text-sm text-gray-700">
+                        <tbody id="tbody-students" class="divide-y divide-gray-200 text-sm text-gray-700">
                             <tr><td class="p-6 text-center text-gray-400">Loading from Google Sheets...</td></tr>
                         </tbody>
                     </table>
                 </div>
             </section>
 
-            <!-- 4. SECTION DATA ALUMNI -->
+            <!-- 4. SECTION ALUMNI -->
             <section id="alumni" class="content-section hidden">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
                     <div>
@@ -164,41 +164,25 @@
     </div>
 
     <script>
-        // =========================================================================
-        // GANTI LINK DI BAWAH INI DENGAN LINK CSV GOOGLE SHEETS ANDA (Publish to Web)
-        // =========================================================================
         const SHEET_URLS = {
             lecturers: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRlo1JZioLZKAprJH-iwPXfKmJ81u2X8h6pTIydeZhmoH_t2DQ5VQH7Y3abWX48bNgEcwYOMgSspZ0h/pub?gid=0&single=true&output=csv',
             students: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRlo1JZioLZKAprJH-iwPXfKmJ81u2X8h6pTIydeZhmoH_t2DQ5VQH7Y3abWX48bNgEcwYOMgSspZ0h/pub?gid=600503007&single=true&output=csv',
             alumni: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRlo1JZioLZKAprJH-iwPXfKmJ81u2X8h6pTIydeZhmoH_t2DQ5VQH7Y3abWX48bNgEcwYOMgSspZ0h/pub?gid=1779364540&single=true&output=csv'
         };
 
-        // Fungsi Navigasi Sidebar
         function showSection(sectionId, btnElement) {
-            // Sembunyikan semua section
             document.querySelectorAll('.content-section').forEach(sec => sec.classList.add('hidden'));
-            // Tampilkan section yang dipilih
             document.getElementById(sectionId).classList.remove('hidden');
 
-            // Reset style tombol menu
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.remove('active-nav', 'text-white');
                 btn.classList.add('text-blue-200');
             });
-            // Aktifkan tombol yang diklik
             btnElement.classList.add('active-nav', 'text-white');
             btnElement.classList.remove('text-blue-200');
         }
 
-        // Fungsi Mengambil & Menampilkan Data CSV ke Tabel
         function loadSheetData(type, url) {
-            // Jika URL belum diganti, tampilkan data contoh (dummy)
-            if (url.includes('MASUKKAN_LINK')) {
-                const dummyData = getDummyData(type);
-                renderTable(type, dummyData);
-                return;
-            }
-
             Papa.parse(url, {
                 download: true,
                 header: true,
@@ -208,38 +192,33 @@
                 },
                 error: function(err) {
                     document.getElementById(`tbody-${type}`).innerHTML = 
-                        `<tr><td class="p-6 text-center text-red-500">Gagal memuat data. Pastikan Google Sheet sudah di-Publish to Web sebagai CSV.</td></tr>`;
+                        `<tr><td class="p-6 text-center text-red-500">Failed to load data. Make sure Google Sheet is published to web as CSV.</td></tr>`;
                 }
             });
         }
 
-        // Fungsi Render Tabel Otomatis berdasarkan Kolom Google Sheet
         function renderTable(type, data) {
             const thead = document.getElementById(`thead-${type}`);
             const tbody = document.getElementById(`tbody-${type}`);
             const statEl = document.getElementById(`stat-${type}`);
 
             if (!data || data.length === 0) {
-                tbody.innerHTML = `<tr><td class="p-6 text-center text-gray-500">Belum ada data tersedia.</td></tr>`;
+                tbody.innerHTML = `<tr><td class="p-6 text-center text-gray-500">No data available yet.</td></tr>`;
                 statEl.innerText = "0";
                 return;
             }
 
-            // Update angka statistik di Beranda
             statEl.innerText = data.length;
 
-            // Buat Header Tabel otomatis dari baris pertama Google Sheet
             const headers = Object.keys(data[0]);
             thead.innerHTML = headers.map(h => `<th class="py-3 px-6 font-semibold">${h}</th>`).join('');
 
-            // Isi Baris Data
             tbody.innerHTML = data.map(row => {
                 const cells = headers.map(h => `<td class="py-4 px-6">${row[h] || '-'}</td>`).join('');
                 return `<tr class="hover:bg-blue-50 transition">${cells}</tr>`;
             }).join('');
         }
 
-        // Fungsi Pencarian Cepat di Tabel
         function filterTable(tableId, query) {
             const filter = query.toLowerCase();
             const rows = document.querySelectorAll(`#${tableId} tbody tr`);
@@ -249,26 +228,9 @@
             });
         }
 
-        // Data Contoh (Akan otomatis hilang jika link CSV sudah dimasukkan)
-        function getDummyData(type) {
-            if (type === 'dosen') return [
-                { "NIDN": "0012048801", "Nama Dosen": "Exemplo Dosen 1, M.Kom", "Jabatan": "Kaprodi TCI", "Keahlian": "Jaringan Komputer & Cloud" },
-                { "NIDN": "0015089002", "Nama Dosen": "Exemplo Dosen 2, M.T", "Jabatan": "Dosen Tetap", "Keahlian": "Rekayasa Perangkat Lunak" }
-            ];
-            if (type === 'mahasiswa') return [
-                { "NIM": "202401001", "Nama Mahasiswa": "João da Silva", "Angkatan": "2024", "Status": "Aktif" },
-                { "NIM": "202401002", "Nama Mahasiswa": "Maria Soares", "Angkatan": "2024", "Status": "Aktif" }
-            ];
-            if (type === 'alumni') return [
-                { "NIM": "202001015", "Nama Alumni": "Carlos Ximenes", "Tahun Lulus": "2024", "Instansi Kerja": "IT Support - Dili" },
-                { "NIM": "202001022", "Nama Alumni": "Ana Belo", "Tahun Lulus": "2024", "Instansi Kerja": "Web Developer" }
-            ];
-        }
-
-        // Jalankan saat halaman dibuka
         window.addEventListener('DOMContentLoaded', () => {
-            loadSheetData('dosen', SHEET_URLS.dosen);
-            loadSheetData('mahasiswa', SHEET_URLS.mahasiswa);
+            loadSheetData('lecturers', SHEET_URLS.lecturers);
+            loadSheetData('students', SHEET_URLS.students);
             loadSheetData('alumni', SHEET_URLS.alumni);
         });
     </script>
