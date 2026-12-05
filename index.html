@@ -38,7 +38,7 @@
                     </div>
                 </div>
 
-                <!-- Menu Navigasi (Urutan: 1. Home, 2. Lecturers, 3. Students, 4. Alumni) -->
+                <!-- Menu Navigasi -->
                 <nav class="mt-4 space-y-1">
                     <button onclick="showSection('home', this)" class="nav-btn active-nav w-full flex items-center px-6 py-3 text-left text-sm font-medium hover:bg-blue-800 transition">
                         <i class="fas fa-home w-6"></i> Home
@@ -50,7 +50,7 @@
                         <i class="fas fa-user-graduate w-6"></i> Students
                     </button>
                     <button onclick="showSection('alumni', this)" class="nav-btn w-full flex items-center px-6 py-3 text-left text-sm font-medium text-blue-200 hover:bg-blue-800 hover:text-white transition">
-                        <i class="fas fa-users w-6"></i> Alumni
+                        <i class="fas fa-graduation-cap w-6"></i> Alumni
                     </button>
                 </nav>
             </div>
@@ -76,7 +76,7 @@
                       including its academic programs, lecturers, active students, alumni, academic activities, and achievements. 
                     </p>
                     
-                    <!-- Statistik Singkat (Urutan: Lecturers, Students, Alumni) -->
+                    <!-- Statistik Singkat -->
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
                         <div class="bg-blue-50 p-5 rounded-lg border border-blue-100">
                             <div class="text-blue-600 text-2xl mb-2"><i class="fas fa-chalkboard-teacher"></i></div>
@@ -89,7 +89,7 @@
                             <div class="text-sm text-gray-600">Students</div>
                         </div>
                         <div class="bg-purple-50 p-5 rounded-lg border border-purple-100">
-                            <div class="text-purple-600 text-2xl mb-2"><i class="fas fa-users"></i></div>
+                            <div class="text-purple-600 text-2xl mb-2"><i class="fas fa-graduation-cap"></i></div>
                             <div class="text-2xl font-bold text-gray-800" id="stat-alumni">-</div>
                             <div class="text-sm text-gray-600">Alumni</div>
                         </div>
@@ -118,7 +118,7 @@
                 </div>
             </section>
 
-            <!-- 3. SECTION STUDENTS (MENU KE-3) -->
+            <!-- 3. SECTION STUDENTS -->
             <section id="students" class="content-section hidden">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
                     <div>
@@ -139,7 +139,7 @@
                 </div>
             </section>
 
-            <!-- 4. SECTION ALUMNI (MENU PALING TERAKHIR / KE-4) -->
+            <!-- 4. SECTION ALUMNI -->
             <section id="alumni" class="content-section hidden">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
                     <div>
@@ -153,4 +153,86 @@
                         <thead class="bg-gray-50 border-b border-gray-200 text-gray-600 text-xs uppercase">
                             <tr id="thead-alumni"></tr>
                         </thead>
-                        <tbody
+                        <tbody id="tbody-alumni" class="divide-y divide-gray-200 text-sm text-gray-700">
+                            <tr><td class="p-6 text-center text-gray-400">Loading from Google Sheets...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        const SHEET_URLS = {
+            lecturers: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRlo1JZioLZKAprJH-iwPXfKmJ81u2X8h6pTIydeZhmoH_t2DQ5VQH7Y3abWX48bNgEcwYOMgSspZ0h/pub?gid=0&single=true&output=csv',
+            students: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRlo1JZioLZKAprJH-iwPXfKmJ81u2X8h6pTIydeZhmoH_t2DQ5VQH7Y3abWX48bNgEcwYOMgSspZ0h/pub?gid=1779364540&single=true&output=csv',
+            alumni: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRlo1JZioLZKAprJH-iwPXfKmJ81u2X8h6pTIydeZhmoH_t2DQ5VQH7Y3abWX48bNgEcwYOMgSspZ0h/pub?gid=600503007&single=true&output=csv'
+        };
+
+        function showSection(sectionId, btnElement) {
+            document.querySelectorAll('.content-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(sectionId).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active-nav', 'text-white');
+                btn.classList.add('text-blue-200');
+            });
+            btnElement.classList.add('active-nav', 'text-white');
+            btnElement.classList.remove('text-blue-200');
+        }
+
+        function loadSheetData(type, url) {
+            Papa.parse(url, {
+                download: true,
+                header: true,
+                skipEmptyLines: true,
+                complete: function(results) {
+                    renderTable(type, results.data);
+                },
+                error: function(err) {
+                    document.getElementById(`tbody-${type}`).innerHTML = 
+                        `<tr><td class="p-6 text-center text-red-500">Failed to load data. Make sure Google Sheet is published to web as CSV.</td></tr>`;
+                }
+            });
+        }
+
+        function renderTable(type, data) {
+            const thead = document.getElementById(`thead-${type}`);
+            const tbody = document.getElementById(`tbody-${type}`);
+            const statEl = document.getElementById(`stat-${type}`);
+
+            if (!data || data.length === 0) {
+                tbody.innerHTML = `<tr><td class="p-6 text-center text-gray-500">No data available yet.</td></tr>`;
+                statEl.innerText = "0";
+                return;
+            }
+
+            statEl.innerText = data.length;
+
+            const headers = Object.keys(data[0]);
+            thead.innerHTML = headers.map(h => `<th class="py-3 px-6 font-semibold">${h}</th>`).join('');
+
+            tbody.innerHTML = data.map(row => {
+                const cells = headers.map(h => `<td class="py-4 px-6">${row[h] || '-'}</td>`).join('');
+                return `<tr class="hover:bg-blue-50 transition">${cells}</tr>`;
+            }).join('');
+        }
+
+        function filterTable(tableId, query) {
+            const filter = query.toLowerCase();
+            const rows = document.querySelectorAll(`#${tableId} tbody tr`);
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(filter) ? '' : 'none';
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSheetData('lecturers', SHEET_URLS.lecturers);
+            loadSheetData('students', SHEET_URLS.students);
+            loadSheetData('alumni', SHEET_URLS.alumni);
+        });
+    </script>
+</body>
+</html>
