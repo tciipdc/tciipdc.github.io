@@ -1,172 +1,276 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TCI-IPDC</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- PapaParse untuk membaca file CSV dari Google Sheets -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-    <!-- Font Awesome untuk Ikon -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .active-nav {
-            background-color: #1e40af;
-            color: white;
-            border-left: 4px solid #60a5fa;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Official academic information portal of the Technical Computer and Informatics Department, IPDC.">
+  <title>TCI Department | IPDC</title>
+
+  <!-- Bootstrap 5.3.9 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+        crossorigin="anonymous">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --tci-blue: #0756a5;
+      --tci-dark: #07366b;
+      --tci-light: #eaf3ff;
+      --tci-text: #26364a;
+    }
+    * { box-sizing: border-box; }
+    body { background: #f4f7fb; color: var(--tci-text); font-family: Arial, Helvetica, sans-serif; }
+    .site-header {
+      background: linear-gradient(110deg, var(--tci-dark), #0876d1);
+      color: #fff; padding: 22px 0; box-shadow: 0 3px 14px #082f5b22;
+    }
+    .brand-mark {
+      width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center;
+      background: #ffffff20; border: 1px solid #ffffff55; font-size: 1.5rem;
+    }
+    .header-subtitle { color: #d9eaff; font-size: .92rem; }
+    .page-shell { padding-top: 26px; padding-bottom: 28px; }
+    .sidebar, .content-panel, .stat-card {
+      background: #fff; border: 1px solid #e4ebf4; border-radius: 16px;
+      box-shadow: 0 5px 20px #12345a0a;
+    }
+    .sidebar { padding: 18px; height: 100%; }
+    .sidebar-title { color: #8090a5; font-size: .72rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; margin: 5px 12px 12px; }
+    .nav-link {
+      display: flex; align-items: center; gap: 12px; color: #52647a;
+      border-radius: 10px; padding: 12px 13px; margin-bottom: 5px; font-weight: 600;
+    }
+    .nav-link i { font-size: 1.1rem; width: 22px; text-align: center; }
+    .nav-link:hover, .nav-link.active { background: var(--tci-light); color: var(--tci-blue); }
+    .sidebar-note { background: #f5f9ff; border: 1px solid #e4efff; border-radius: 12px; padding: 14px; }
+    .content-panel { padding: 24px; min-height: 540px; }
+    .eyebrow { color: var(--tci-blue); text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; font-weight: 700; }
+    .page-title { font-weight: 750; color: #153454; }
+    .stat-card { padding: 20px; height: 100%; }
+    .stat-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--tci-light); color: var(--tci-blue); font-size: 1.25rem; }
+    .stat-number { font-size: 1.8rem; line-height: 1.2; font-weight: 750; color: #123d69; }
+    .table thead th { background: #f0f6fd; color: #31516f; font-size: .83rem; white-space: nowrap; }
+    .table td { vertical-align: middle; }
+    .table-responsive { border: 1px solid #e7edf5; border-radius: 12px; }
+    .status-text { color: #66788d; font-size: .9rem; }
+    .site-footer { background: #082f5b; color: #d8e7f8; padding: 19px 0; font-size: .88rem; }
+    .site-footer a { color: #fff; text-decoration: none; }
+    .loading-box { padding: 48px 12px; text-align: center; color: #718198; }
+    .empty-state { padding: 35px 12px; text-align: center; color: #718198; }
+    @media (max-width: 767.98px) {
+      .site-header { padding: 17px 0; }
+      .content-panel { padding: 18px; min-height: 420px; }
+      .sidebar { margin-bottom: 18px; }
+    }
+  </style>
 </head>
-<body class="bg-gray-100 font-sans antialiased">
-
-    <div class="flex flex-col md:flex-row min-h-screen">
-        
-        <!-- NAVBAR SEBELAH KIRI (SIDEBAR) -->
-        <aside class="w-full md:w-64 bg-blue-900 text-white flex-shrink-0 flex flex-col justify-between">
-            <div>
-                <!-- Header / Logo Jurusan -->
-                <div class="p-6 border-b border-blue-800">
-                    <div class="flex items-center space-x-3">
-                        <div class="bg-white text-blue-900 font-bold rounded-lg p-2 text-xl">
-                            TCI
-                        </div>
-                        <div>
-                            <h1 class="font-bold text-sm leading-tight">Technical Computer & Informatics</h1>
-                            <p class="text-xs text-blue-300 mt-1">Instituto Profissional de Canossa</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Menu Navigasi -->
-                <nav class="mt-4 space-y-1">
-                    <button onclick="showSection('home', this)" class="nav-btn active-nav w-full flex items-center px-6 py-3 text-left text-sm font-medium hover:bg-blue-800 transition">
-                        <i class="fas fa-home w-6"></i> Home
-                    </button>
-                    <button onclick="showSection('lecturers', this)" class="nav-btn w-full flex items-center px-6 py-3 text-left text-sm font-medium text-blue-200 hover:bg-blue-800 hover:text-white transition">
-                        <i class="fas fa-chalkboard-teacher w-6"></i> Lecturers
-                    </button>
-                    <button onclick="showSection('students', this)" class="nav-btn w-full flex items-center px-6 py-3 text-left text-sm font-medium text-blue-200 hover:bg-blue-800 hover:text-white transition">
-                        <i class="fas fa-user-graduate w-6"></i> Students
-                    </button>
-                    <button onclick="showSection('alumni', this)" class="nav-btn w-full flex items-center px-6 py-3 text-left text-sm font-medium text-blue-200 hover:bg-blue-800 hover:text-white transition">
-                        <i class="fas fa-graduation-cap w-6"></i> Alumni
-                    </button>
-                </nav>
-            </div>
-
-            <!-- Footer Sidebar -->
-            <div class="p-4 border-t border-blue-800 text-xs text-blue-300 text-center">
-                &copy; 2026 TCI - IPDC<br>tciipdc.github.io
-            </div>
-        </aside>
-
-        <!-- AREA KONTEN SEBELAH KANAN -->
-        <main class="flex-1 p-6 md:p-10 overflow-y-auto">
-            
-            <!-- 1. SECTION HOME -->
-            <section id="home" class="content-section">
-                <div class="bg-white rounded-xl shadow-sm p-8 border border-gray-200">
-                    <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full">Welcome</span>
-                    <h2 class="text-3xl font-bold text-gray-800 mt-3">Technical Computer and Informatics (TCI)</h2>
-                    <h3 class="text-lg text-blue-700 font-medium mb-4">Instituto Profissional de Canossa (IPDC)</h3>
-                    <p class="text-gray-600 leading-relaxed mb-6">
-                      The official web page of Technical Computer and Informatics (TCI) Department, Instituto Profissional de Canossa.
-                      Designed to provide comprehensive and up-to-date information about the department, 
-                      including its academic programs, lecturers, active students, alumni, academic activities, and achievements. 
-                    </p>
-                    
-                    <!-- Statistik Singkat -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-                        <div class="bg-blue-50 p-5 rounded-lg border border-blue-100">
-                            <div class="text-blue-600 text-2xl mb-2"><i class="fas fa-chalkboard-teacher"></i></div>
-                            <div class="text-2xl font-bold text-gray-800" id="stat-lecturers">-</div>
-                            <div class="text-sm text-gray-600">Lecturers</div>
-                        </div>
-                        <div class="bg-emerald-50 p-5 rounded-lg border border-emerald-100">
-                            <div class="text-emerald-600 text-2xl mb-2"><i class="fas fa-user-graduate"></i></div>
-                            <div class="text-2xl font-bold text-gray-800" id="stat-students">-</div>
-                            <div class="text-sm text-gray-600">Students</div>
-                        </div>
-                        <div class="bg-purple-50 p-5 rounded-lg border border-purple-100">
-                            <div class="text-purple-600 text-2xl mb-2"><i class="fas fa-graduation-cap"></i></div>
-                            <div class="text-2xl font-bold text-gray-800" id="stat-alumni">-</div>
-                            <div class="text-sm text-gray-600">Alumni</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 2. SECTION LECTURERS -->
-            <section id="lecturers" class="content-section hidden">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
-                    <div>
-                        <h2 class="text-2xl font-bold text-gray-800">Department Lecturers</h2>
-                        <p class="text-sm text-gray-500">List of Lecturers in Technical Computer and Informatics Department</p>
-                    </div>
-                    <input type="text" id="search-lecturers" onkeyup="filterTable('table-lecturers', this.value)" placeholder="Search name of lecturer..." class="px-4 py-2 border rounded-lg text-sm w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-                <div class="bg-white rounded-xl shadow-sm overflow-x-auto border border-gray-200">
-                    <table id="table-lecturers" class="w-full text-left border-collapse">
-                        <thead class="bg-gray-50 border-b border-gray-200 text-gray-600 text-xs uppercase">
-                            <tr id="thead-lecturers"></tr>
-                        </thead>
-                        <tbody id="tbody-lecturers" class="divide-y divide-gray-200 text-sm text-gray-700">
-                            <tr><td class="p-6 text-center text-gray-400">Loading from Google Sheets...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <!-- 3. SECTION STUDENTS -->
-            <section id="students" class="content-section hidden">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
-                    <div>
-                        <h2 class="text-2xl font-bold text-gray-800">TCI Students</h2>
-                        <p class="text-sm text-gray-500">Active Students in Technical Computer and Informatics IPDC</p>
-                    </div>
-                    <input type="text" id="search-students" onkeyup="filterTable('table-students', this.value)" placeholder="Search name or year of enrollment..." class="px-4 py-2 border rounded-lg text-sm w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-                <div class="bg-white rounded-xl shadow-sm overflow-x-auto border border-gray-200">
-                    <table id="table-students" class="w-full text-left border-collapse">
-                        <thead class="bg-gray-50 border-b border-gray-200 text-gray-600 text-xs uppercase">
-                            <tr id="thead-students"></tr>
-                        </thead>
-                        <tbody id="tbody-students" class="divide-y divide-gray-200 text-sm text-gray-700">
-                            <tr><td class="p-6 text-center text-gray-400">Loading from Google Sheets...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <!-- 4. SECTION ALUMNI -->
-            <section id="alumni" class="content-section hidden">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
-                    <div>
-                        <h2 class="text-2xl font-bold text-gray-800">Alumni Technical Computer and Informatics</h2>
-                        <p class="text-sm text-gray-500">Alumni TCI Department</p>
-                    </div>
-                    <input type="text" id="search-alumni" onkeyup="filterTable('table-alumni', this.value)" placeholder="Search by name or id..." class="px-4 py-2 border rounded-lg text-sm w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-                <div class="bg-white rounded-xl shadow-sm overflow-x-auto border border-gray-200">
-                    <table id="table-alumni" class="w-full text-left border-collapse">
-                        <thead class="bg-gray-50 border-b border-gray-200 text-gray-600 text-xs uppercase">
-                            <tr id="thead-alumni"></tr>
-                        </thead>
-                        <tbody id="tbody-alumni" class="divide-y divide-gray-200 text-sm text-gray-700">
-                            <tr><td class="p-6 text-center text-gray-400">Loading from Google Sheets...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-        </main>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3">
+        <div class="brand-mark"><i class="bi bi-mortarboard-fill"></i></div>
+        <div>
+          <h1 class="h4 fw-bold mb-1">Technical Computer and Informatics Department (TCI)</h1>
+          <div class="header-subtitle">Instituto Profissional de Canossa (IPDC) · Academic Information Portal</div>
+        </div>
+      </div>
     </div>
+  </header>
 
-    <script>
-        // Link CSV dikembalikan ke GID aslinya:
-        // gid=600503007 -> Students
-        // gid=1779364540 -> Alumni
-        const SHEET_URLS = {
-            lecturers: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRlo1JZioLZKAprJH-iwPXfKmJ81u2X8h6pTIydeZhmoH_t2DQ5VQH7Y3abWX48bNgEcwYOMgSspZ0h/pub?gid=0&single=true&output=csv',
-            students: '
+  <main class="container page-shell">
+    <div class="row g-4">
+      <!-- LEFT COLUMN: requested Bootstrap col-md-4 -->
+      <aside class="col-md-4">
+        <div class="sidebar">
+          <div class="sidebar-title">Main navigation</div>
+          <nav class="nav flex-column" aria-label="Main navigation">
+            <a class="nav-link active" href="#" data-page="dashboard"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+            <a class="nav-link" href="#" data-page="subjects"><i class="bi bi-journal-bookmark-fill"></i> Subjects</a>
+            <a class="nav-link" href="#" data-page="students"><i class="bi bi-people-fill"></i> Students</a>
+            <a class="nav-link" href="#" data-page="alumni"><i class="bi bi-mortarboard"></i> Alumni</a>
+            <a class="nav-link" href="#" data-page="lecturers"><i class="bi bi-person-workspace"></i> Lecturers</a>
+          </nav>
+          <hr class="my-4">
+          <div class="sidebar-note">
+            <div class="d-flex align-items-center gap-2 mb-2 text-primary fw-semibold">
+              <i class="bi bi-cloud-check-fill"></i> Google Sheets Database
+            </div>
+            <p class="small text-secondary mb-2">Academic information is retrieved from the department's Google Sheets.</p>
+            <div id="connectionStatus" class="small text-secondary"><i class="bi bi-circle-fill text-secondary me-1"></i> Waiting for connection</div>
+            <button class="btn btn-sm btn-outline-primary mt-3 w-100" id="refreshBtn">
+              <i class="bi bi-arrow-clockwise me-1"></i> Refresh data
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: requested Bootstrap col-md-8 -->
+      <section class="col-md-8">
+        <div class="content-panel">
+          <div id="pageContent">
+            <div class="loading-box">
+              <div class="spinner-border text-primary mb-3" role="status"></div>
+              <div>Loading department information...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>© <span id="currentYear"></span> Technical Computer and Informatics Department (TCI) - IPDC.</span>
+      <span>Academic Information Portal</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IE0hGzo9y5Bp9mYanr8Bu"
+          crossorigin="anonymous"></script>
+
+  <script>
+    /*
+      1. Deploy the accompanying Google Apps Script as a Web App.
+      2. Paste its /exec URL below.
+      3. The Google Sheet must contain tabs: subjects, students, alumni, lecturers.
+    */
+    const API_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+    const pageTitles = {
+      dashboard: ["Department Dashboard", "Overview of academic information"],
+      subjects: ["Subjects", "List of subjects offered by the department"],
+      students: ["Students", "Active student information"],
+      alumni: ["Alumni", "Department alumni records"],
+      lecturers: ["Lecturers", "Academic staff and lecturers"]
+    };
+
+    let database = { subjects: [], students: [], alumni: [], lecturers: [] };
+    let currentPage = "dashboard";
+
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    function setConnection(message, type = "secondary") {
+      const colors = { success: "text-success", danger: "text-danger", warning: "text-warning", secondary: "text-secondary" };
+      document.getElementById("connectionStatus").innerHTML =
+        `<i class="bi bi-circle-fill ${colors[type] || colors.secondary} me-1"></i>${message}`;
+    }
+
+    async function loadData() {
+      if (!API_URL || API_URL.includes("PASTE_YOUR")) {
+        setConnection("API URL not configured", "warning");
+        renderPage();
+        return;
+      }
+      setConnection("Connecting to Google Sheets...", "secondary");
+      try {
+        const response = await fetch(API_URL);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const result = await response.json();
+        database = {
+          subjects: Array.isArray(result.subjects) ? result.subjects : [],
+          students: Array.isArray(result.students) ? result.students : [],
+          alumni: Array.isArray(result.alumni) ? result.alumni : [],
+          lecturers: Array.isArray(result.lecturers) ? result.lecturers : []
+        };
+        setConnection("Connected · Data updated", "success");
+      } catch (error) {
+        console.error("Google Sheets API error:", error);
+        setConnection("Connection failed · Check API URL/deployment", "danger");
+      }
+      renderPage();
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    function renderDashboard() {
+      const cards = [
+        ["Subjects", database.subjects.length, "bi-journal-bookmark-fill"],
+        ["Students", database.students.length, "bi-people-fill"],
+        ["Alumni", database.alumni.length, "bi-mortarboard-fill"],
+        ["Lecturers", database.lecturers.length, "bi-person-workspace"]
+      ];
+      return `
+        <div class="eyebrow">Welcome to TCI - IPDC</div>
+        <h2 class="page-title h3 mt-2 mb-1">Department Dashboard</h2>
+        <p class="text-secondary mb-4">An official information portal for the Technical Computer and Informatics Department.</p>
+        <div class="row g-3 mb-4">
+          ${cards.map(([label, number, icon]) => `
+            <div class="col-6">
+              <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="text-secondary small fw-semibold">${label}</span>
+                  <span class="stat-icon"><i class="bi ${icon}"></i></span>
+                </div>
+                <div class="stat-number">${number}</div>
+                <div class="small text-secondary">Total ${label.toLowerCase()}</div>
+              </div>
+            </div>`).join("")}
+        </div>
+        <div class="p-3 rounded-3" style="background:#f4f8fe;border:1px solid #e4efff">
+          <h3 class="h6 fw-bold text-primary"><i class="bi bi-info-circle me-2"></i>About the Department</h3>
+          <p class="mb-0 small text-secondary">The Technical Computer and Informatics Department (TCI) at Instituto Profissional de Canossa (IPDC) provides academic information about subjects, students, alumni, and lecturers through this portal.</p>
+        </div>`;
+    }
+
+    function renderTable(page, query = "") {
+      const rows = database[page] || [];
+      const title = pageTitles[page];
+      if (!rows.length) {
+        return `<div class="eyebrow">Academic records</div><h2 class="page-title h3 mt-2">${title[0]}</h2>
+          <p class="text-secondary">${title[1]}</p>
+          <div class="empty-state"><i class="bi bi-inbox fs-1 d-block mb-2"></i>No records found. Check the Google Sheet tab named "${page}".</div>`;
+      }
+      const columns = Object.keys(rows[0]);
+      const filtered = rows.filter(row => Object.values(row).join(" ").toLowerCase().includes(query.toLowerCase()));
+      return `<div class="eyebrow">Academic records</div>
+        <h2 class="page-title h3 mt-2 mb-1">${title[0]}</h2>
+        <p class="text-secondary mb-4">${title[1]}</p>
+        <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 mb-3">
+          <span class="small text-secondary align-self-center">Showing ${filtered.length} of ${rows.length} records</span>
+          <div class="input-group input-group-sm" style="max-width:280px">
+            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+            <input id="tableSearch" type="search" class="form-control" placeholder="Search ${page}..." value="${escapeHTML(query)}">
+          </div>
+        </div>
+        ${filtered.length ? `<div class="table-responsive"><table class="table table-hover mb-0">
+          <thead><tr>${columns.map(col => `<th>${escapeHTML(col)}</th>`).join("")}</tr></thead>
+          <tbody>${filtered.map(row => `<tr>${columns.map(col => `<td>${escapeHTML(row[col])}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table></div>` : `<div class="empty-state">No matching records.</div>`}`;
+    }
+
+    function renderPage(query = "") {
+      const container = document.getElementById("pageContent");
+      container.innerHTML = currentPage === "dashboard" ? renderDashboard() : renderTable(currentPage, query);
+      const search = document.getElementById("tableSearch");
+      if (search) search.addEventListener("input", event => {
+        const cursor = event.target.selectionStart;
+        renderPage(event.target.value);
+        const next = document.getElementById("tableSearch");
+        next.focus();
+        next.setSelectionRange(cursor, cursor);
+      });
+    }
+
+    document.querySelectorAll("[data-page]").forEach(link => {
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        currentPage = link.dataset.page;
+        document.querySelectorAll("[data-page]").forEach(item => item.classList.toggle("active", item === link));
+        renderPage();
+      });
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadData);
+    loadData();
+  </script>
+</body>
+</html>
