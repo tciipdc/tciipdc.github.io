@@ -53,7 +53,6 @@
     }
     .nav-link i { font-size: 1.1rem; width: 22px; text-align: center; }
     .nav-link:hover, .nav-link.active { background: var(--tci-light); color: var(--tci-blue); }
-    .sidebar-note { background: #f5f9ff; border: 1px solid #e4efff; border-radius: 12px; padding: 14px; }
     .content-panel { padding: 24px; min-height: 540px; }
     .eyebrow { color: var(--tci-blue); text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; font-weight: 700; }
     .page-title { font-weight: 750; color: #153454; }
@@ -99,18 +98,6 @@
             <a class="nav-link" href="#" data-page="alumni"><i class="bi bi-mortarboard"></i> Alumni</a>
             <a class="nav-link" href="#" data-page="lecturers"><i class="bi bi-person-workspace"></i> Lecturers</a>
           </nav>
-          <hr class="my-4">
-          <div class="sidebar-note">
-            <div class="d-flex align-items-center gap-2 mb-2 text-primary fw-semibold">
-              <i class="bi bi-cloud-check-fill"></i> Google Sheets Database
-            </div>
-            <p class="small text-secondary mb-2">Academic information is retrieved from the department's Google Sheets.</p>
-            <div id="connectionStatus" class="small text-secondary"><i class="bi bi-circle-fill text-secondary me-1"></i> Waiting for connection</div>
-            <div id="lastUpdated" class="small text-secondary mt-1"></div>
-            <button class="btn btn-sm btn-outline-primary mt-3 w-100" id="refreshBtn">
-              <i class="bi bi-arrow-clockwise me-1"></i> Refresh data
-            </button>
-          </div>
         </div>
       </aside>
 
@@ -161,14 +148,15 @@
     document.getElementById("currentYear").textContent = new Date().getFullYear();
 
     function setConnection(message, type = "secondary") {
+      const el = document.getElementById("connectionStatus");
+      if (!el) return;
       const colors = {
         success: "text-success",
         danger: "text-danger",
         warning: "text-warning",
         secondary: "text-secondary"
       };
-      document.getElementById("connectionStatus").innerHTML =
-        `<i class="bi bi-circle-fill ${colors[type] || colors.secondary} me-1"></i>${message}`;
+      el.innerHTML = `<i class="bi bi-circle-fill ${colors[type] || colors.secondary} me-1"></i>${message}`;
     }
 
     async function getCSVData(url, sheetName) {
@@ -194,7 +182,7 @@
 
     async function loadData() {
       const btn = document.getElementById("refreshBtn");
-      btn.disabled = true;
+      if (btn) btn.disabled = true;
       setConnection("Connecting to published Google Sheets CSV...", "secondary");
 
       const keys = Object.keys(CSV_URLS);
@@ -215,19 +203,21 @@
         }
       });
 
+      const lastUpdatedEl = document.getElementById("lastUpdated");
       if (successCount === 0 && failedNames.length > 0) {
         setConnection("Connection failed · Check published CSV links", "danger");
       } else if (failedNames.length > 0) {
         setConnection(`Partial sync · Failed: ${failedNames.join(", ")}`, "warning");
       } else if (successCount > 0) {
         setConnection("CSV connection successful · Data updated", "success");
-        document.getElementById("lastUpdated").textContent =
-          "Updated: " + new Date().toLocaleTimeString();
+        if (lastUpdatedEl) {
+          lastUpdatedEl.textContent = "Updated: " + new Date().toLocaleTimeString();
+        }
       } else {
         setConnection("No CSV URLs configured", "warning");
       }
 
-      btn.disabled = false;
+      if (btn) btn.disabled = false;
       renderPage();
     }
 
@@ -365,7 +355,9 @@
       });
     });
 
-    document.getElementById("refreshBtn").addEventListener("click", loadData);
+    const refreshBtn = document.getElementById("refreshBtn");
+    if (refreshBtn) refreshBtn.addEventListener("click", loadData);
+
     loadData();
   </script>
 </body>
