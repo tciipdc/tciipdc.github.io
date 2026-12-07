@@ -249,6 +249,11 @@
         ["Lecturers", database.lecturers.length, "bi-person-workspace"]
       ];
       return `
+        <div class="p-3 rounded-3" style="background:#f4f8fe;border:1px solid #e4efff">
+          <h3 class="h6 fw-bold text-primary"><i class="bi bi-info-circle me-2"></i>About the Department</h3>
+          <p class="mb-0 small text-secondary">The Technical Computer and Informatics Department (TCI) at Instituto Profissional de Canossa (IPDC) provides academic information about subjects, students, alumni, and lecturers through this portal.</p>
+        </div>`;
+      
         <div class="eyebrow">Welcome to TCI - IPDC</div>
         <h2 class="page-title h3 mt-2 mb-1">Department Dashboard</h2>
         <p class="text-secondary mb-4">An official information portal for the Technical Computer and Informatics Department.</p>
@@ -265,10 +270,7 @@
               </div>
             </div>`).join("")}
         </div>
-        <div class="p-3 rounded-3" style="background:#f4f8fe;border:1px solid #e4efff">
-          <h3 class="h6 fw-bold text-primary"><i class="bi bi-info-circle me-2"></i>About the Department</h3>
-          <p class="mb-0 small text-secondary">The Technical Computer and Informatics Department (TCI) at Instituto Profissional de Canossa (IPDC) provides academic information about subjects, students, alumni, and lecturers through this portal.</p>
-        </div>`;
+
     }
 
     function renderTable(page, query = "") {
