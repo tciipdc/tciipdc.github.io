@@ -54,6 +54,18 @@
     .stat-card .icon { font-size: 2.4rem; color: var(--ipc-navy); }
     .stat-card .number { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 700; line-height: 1; }
 
+    /* About */
+    .about-card { border: 0; border-top: 5px solid var(--ipc-red); border-radius: .5rem; box-shadow: 0 2px 10px rgba(20,40,75,.08); }
+    .about-card.mission { border-top-color: var(--ipc-gold); }
+    .about-card .icon { font-size: 2rem; color: var(--ipc-navy); }
+    .mission-list { padding-left: 0; list-style: none; counter-reset: m; }
+    .mission-list li { counter-increment: m; position: relative; padding-left: 2.4rem; margin-bottom: .75rem; }
+    .mission-list li::before { content: counter(m); position: absolute; left: 0; top: 0; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--ipc-navy); color: #fff; font-size: .85rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .timeline { position: relative; border-left: 3px solid var(--ipc-gold); margin-left: .5rem; padding-left: 1.5rem; }
+    .timeline-item { position: relative; margin-bottom: 1.5rem; }
+    .timeline-item::before { content: ""; position: absolute; left: calc(-1.5rem - 9px); top: .3rem; width: 15px; height: 15px; border-radius: 50%; background: var(--ipc-red); border: 3px solid var(--ipc-paper); }
+    .timeline-year { font-weight: 700; color: var(--ipc-red); }
+
     /* Data tables */
     .data-wrap { max-height: 420px; overflow: auto; }
     .data-wrap thead th { position: sticky; top: 0; background: var(--ipc-navy); color: #fff; white-space: nowrap; z-index: 1; }
@@ -95,8 +107,8 @@
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#about" role="button" data-bs-toggle="dropdown" aria-expanded="false">About</a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#">History</a></li>
-              <li><a class="dropdown-item" href="#">Vision &amp; Mission</a></li>
+              <li><a class="dropdown-item" href="#history">History</a></li>
+              <li><a class="dropdown-item" href="#vision-mission">Vision &amp; Mission</a></li>
               <li><a class="dropdown-item" href="#">Organization Structure</a></li>
             </ul>
           </li>
@@ -168,7 +180,60 @@
       </div>
     </section>
 
-    <section class="container py-5" aria-labelledby="stats-title">
+
+    <!-- Vision, Mission, History (draft text: replace with the official TCI text) -->
+    <section class="container pt-5" id="vision-mission" aria-labelledby="vm-title">
+      <h2 id="vm-title" class="h3 fw-bold mb-4">Vision &amp; Mission</h2>
+      <div class="row g-4">
+        <div class="col-12 col-lg-5">
+          <div class="card about-card h-100">
+            <div class="card-body p-4">
+              <i class="bi bi-eye-fill icon"></i>
+              <h3 class="h5 fw-bold mt-2">Vision</h3>
+              <p class="mb-0">To become a leading technical computer and informatics department in Timor-Leste that produces skilled, ethical and competitive IT professionals who contribute to national development.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-7">
+          <div class="card about-card mission h-100">
+            <div class="card-body p-4">
+              <i class="bi bi-bullseye icon"></i>
+              <h3 class="h5 fw-bold mt-2">Mission</h3>
+              <ol class="mission-list mb-0">
+                <li>Deliver practical, up-to-date technical education in computing, networking, programming and information systems.</li>
+                <li>Prepare students with professional skills and values so they are ready for the world of work.</li>
+                <li>Develop qualified lecturers and modern laboratories that support quality learning.</li>
+                <li>Build partnerships with industry, institutions and the community, and keep strong ties with alumni.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container py-5" id="history" aria-labelledby="history-title">
+      <h2 id="history-title" class="h3 fw-bold mb-4">History of TCI</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">20XX</div>
+          <p class="mb-0">The Technical Computer and Informatics (TCI) Department was established at Instituto Profissional de Canossa to meet the growing need for IT skills in Timor-Leste.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">20XX</div>
+          <p class="mb-0">The first cohort of students began their studies, and the first computer and networking laboratory was opened.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">20XX</div>
+          <p class="mb-0">The first graduates completed their final projects and joined the alumni community.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Today</div>
+          <p class="mb-0">TCI continues to grow its student body, lecturers and facilities, and to produce graduates who work across the IT sector.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container pb-5" aria-labelledby="stats-title">
       <h2 id="stats-title" class="h3 fw-bold mb-4">Department at a glance</h2>
       <div class="row g-4">
         <div class="col-12 col-md-6 col-lg-4">
@@ -205,42 +270,81 @@
           </div>
         </div>
       </div>
-      <!--<p class="small text-secondary mt-3 mb-0">Totals are counted automatically from the Google Sheets (one row = one person).</p>-->
+      <p class="small text-secondary mt-3 mb-0">Totals are counted automatically from the Google Sheets (one row = one person).</p>
     </section>
 
     <section class="container pb-5" id="student" aria-labelledby="student-title">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h2 id="student-title" class="h4 fw-bold mb-0">Students <span class="badge text-bg-secondary fw-normal" data-badge="students"></span></h2>
-        <input type="search" class="form-control" style="max-width:280px" placeholder="Search students…" data-search="students" aria-label="Search students">
+        <div class="d-flex flex-wrap gap-2">
+          <select class="form-select w-auto" data-size="students" aria-label="Rows per page">
+            <option value="10">10 per page</option>
+            <option value="25">25 per page</option>
+            <option value="50">50 per page</option>
+            <option value="100">100 per page</option>
+            <option value="all">All</option>
+          </select>
+          <input type="search" class="form-control" style="max-width:240px" placeholder="Search students…" data-search="students" aria-label="Search students">
+        </div>
       </div>
       <div class="table-responsive data-wrap bg-white rounded shadow-sm">
         <table class="table table-hover table-sm align-middle mb-0" data-table="students">
           <tbody><tr><td class="p-3 text-secondary">Loading…</td></tr></tbody>
         </table>
       </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+        <div class="small text-secondary" data-info="students"></div>
+        <nav aria-label="students pages"><ul class="pagination pagination-sm mb-0 flex-wrap" data-pages="students"></ul></nav>
+      </div>
     </section>
 
     <section class="container pb-5" id="alumni" aria-labelledby="alumni-title">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h2 id="alumni-title" class="h4 fw-bold mb-0">Alumni <span class="badge text-bg-secondary fw-normal" data-badge="alumni"></span></h2>
-        <input type="search" class="form-control" style="max-width:280px" placeholder="Search alumni…" data-search="alumni" aria-label="Search alumni">
+        <div class="d-flex flex-wrap gap-2">
+          <select class="form-select w-auto" data-size="alumni" aria-label="Rows per page">
+            <option value="10">10 per page</option>
+            <option value="25">25 per page</option>
+            <option value="50">50 per page</option>
+            <option value="100">100 per page</option>
+            <option value="all">All</option>
+          </select>
+          <input type="search" class="form-control" style="max-width:240px" placeholder="Search alumni…" data-search="alumni" aria-label="Search alumni">
+        </div>
       </div>
       <div class="table-responsive data-wrap bg-white rounded shadow-sm">
         <table class="table table-hover table-sm align-middle mb-0" data-table="alumni">
           <tbody><tr><td class="p-3 text-secondary">Loading…</td></tr></tbody>
         </table>
       </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+        <div class="small text-secondary" data-info="alumni"></div>
+        <nav aria-label="alumni pages"><ul class="pagination pagination-sm mb-0 flex-wrap" data-pages="alumni"></ul></nav>
+      </div>
     </section>
 
     <section class="container pb-5" id="lecturer" aria-labelledby="lecturer-title">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h2 id="lecturer-title" class="h4 fw-bold mb-0">Lecturers <span class="badge text-bg-secondary fw-normal" data-badge="lecturers"></span></h2>
-        <input type="search" class="form-control" style="max-width:280px" placeholder="Search lecturers…" data-search="lecturers" aria-label="Search lecturers">
+        <div class="d-flex flex-wrap gap-2">
+          <select class="form-select w-auto" data-size="lecturers" aria-label="Rows per page">
+            <option value="10">10 per page</option>
+            <option value="25">25 per page</option>
+            <option value="50">50 per page</option>
+            <option value="100">100 per page</option>
+            <option value="all">All</option>
+          </select>
+          <input type="search" class="form-control" style="max-width:240px" placeholder="Search lecturers…" data-search="lecturers" aria-label="Search lecturers">
+        </div>
       </div>
       <div class="table-responsive data-wrap bg-white rounded shadow-sm">
         <table class="table table-hover table-sm align-middle mb-0" data-table="lecturers">
           <tbody><tr><td class="p-3 text-secondary">Loading…</td></tr></tbody>
         </table>
+      </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+        <div class="small text-secondary" data-info="lecturers"></div>
+        <nav aria-label="lecturers pages"><ul class="pagination pagination-sm mb-0 flex-wrap" data-pages="lecturers"></ul></nav>
       </div>
     </section>
   </main>
@@ -265,8 +369,8 @@
         <div class="col-6 col-md-3 col-lg-4">
           <h5>Contact</h5>
           <ul class="list-unstyled mb-0">
-            <li><i class="bi bi-envelope"></i> ipdc_tci@ipdc.edu.tl</li>
-            <li><i class="bi bi-telephone"></i> +670 </li>
+            <li><i class="bi bi-envelope"></i> info@example.edu.tl</li>
+            <li><i class="bi bi-telephone"></i> +670 0000 0000</li>
           </ul>
         </div>
       </div>
@@ -287,6 +391,7 @@
       alumni:    'https://docs.google.com/spreadsheets/d/e/2PACX-1vRlo1JZioLZKAprJH-iwPXfKmJ81u2X8h6pTIydeZhmoH_t2DQ5VQH7Y3abWX48bNgEcwYOMgSspZ0h/pub?gid=1779364540&single=true&output=csv',
       lecturers: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRlo1JZioLZKAprJH-iwPXfKmJ81u2X8h6pTIydeZhmoH_t2DQ5VQH7Y3abWX48bNgEcwYOMgSspZ0h/pub?gid=0&single=true&output=csv'   // <- paste the Lecturers CSV link here
     };
+
 
     // CSV parser (handles quotes, commas and line breaks inside cells)
     function parseCSV(text) {
@@ -310,19 +415,61 @@
 
     function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 
+    var state = {};
+
     function render(key, rows) {
-      var table = document.querySelector('[data-table="' + key + '"]');
-      var head = rows[0], body = rows.slice(1);
-      table.innerHTML = '<thead><tr><th>#</th>' + head.map(function (h) { return '<th>' + esc(h.trim()) + '</th>'; }).join('') +
-        '</tr></thead><tbody>' + body.map(function (r, n) {
-          return '<tr><td>' + (n + 1) + '</td>' + head.map(function (_, k) { return '<td>' + esc((r[k] || '').trim()) + '</td>'; }).join('') + '</tr>';
-        }).join('') + '</tbody>';
-      document.querySelector('[data-search="' + key + '"]').addEventListener('input', function (e) {
-        var term = e.target.value.toLowerCase();
-        table.querySelectorAll('tbody tr').forEach(function (tr) {
-          tr.style.display = tr.textContent.toLowerCase().indexOf(term) > -1 ? '' : 'none';
-        });
+      var head = rows[0].map(function (h) { return h.trim(); });
+      state[key] = { head: head, all: rows.slice(1), view: rows.slice(1), size: 10, page: 1 };
+      document.querySelector('[data-size="' + key + '"]').addEventListener('change', function (e) {
+        state[key].size = e.target.value === 'all' ? Infinity : +e.target.value;
+        state[key].page = 1; draw(key);
       });
+      document.querySelector('[data-search="' + key + '"]').addEventListener('input', function (e) {
+        var term = e.target.value.toLowerCase().trim();
+        state[key].view = state[key].all.filter(function (r) { return r.join(' ').toLowerCase().indexOf(term) > -1; });
+        state[key].page = 1; draw(key);
+      });
+      draw(key);
+    }
+
+    function draw(key) {
+      var st = state[key], total = st.view.length;
+      var pages = st.size === Infinity ? 1 : Math.max(Math.ceil(total / st.size), 1);
+      if (st.page > pages) st.page = pages;
+      var from = st.size === Infinity ? 0 : (st.page - 1) * st.size;
+      var slice = st.size === Infinity ? st.view : st.view.slice(from, from + st.size);
+
+      var table = document.querySelector('[data-table="' + key + '"]');
+      table.innerHTML = '<thead><tr><th>#</th>' + st.head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') +
+        '</tr></thead><tbody>' + (slice.length ? slice.map(function (r, n) {
+          return '<tr><td>' + (from + n + 1) + '</td>' + st.head.map(function (_, k) { return '<td>' + esc((r[k] || '').trim()) + '</td>'; }).join('') + '</tr>';
+        }).join('') : '<tr><td class="p-3 text-secondary" colspan="' + (st.head.length + 1) + '">No data found.</td></tr>') + '</tbody>';
+
+      document.querySelector('[data-info="' + key + '"]').textContent = total
+        ? 'Showing ' + (from + 1) + '–' + (from + slice.length) + ' of ' + total
+        : 'Showing 0 of 0';
+
+      // pagination buttons: prev, 1 … current±1 … last, next
+      var ul = document.querySelector('[data-pages="' + key + '"]');
+      ul.innerHTML = '';
+      if (pages <= 1) return;
+      function add(label, page, disabled, active) {
+        var li = document.createElement('li');
+        li.className = 'page-item' + (disabled ? ' disabled' : '') + (active ? ' active' : '');
+        var a = document.createElement('a');
+        a.className = 'page-link'; a.href = '#'; a.textContent = label;
+        a.addEventListener('click', function (e) { e.preventDefault(); if (!disabled && page) { st.page = page; draw(key); } });
+        li.appendChild(a); ul.appendChild(li);
+      }
+      add('«', st.page - 1, st.page === 1);
+      var last = 0;
+      for (var n = 1; n <= pages; n++) {
+        if (n === 1 || n === pages || Math.abs(n - st.page) <= 1) {
+          if (last && n - last > 1) add('…', 0, true);
+          add(n, n, false, n === st.page); last = n;
+        }
+      }
+      add('»', st.page + 1, st.page === pages);
     }
 
     function countUp(el, target) {
